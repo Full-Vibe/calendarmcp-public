@@ -1,25 +1,28 @@
 # Google Advanced Protection + CalendarMCP
 
-If you have Google Advanced Protection (GAP) turned on, **third-party OAuth into your calendar is blocked by Google policy.** That breaks almost every "connect Claude to Google Calendar" tutorial out there. CalendarMCP supports a service-account sharing flow that does work for GAP users. We believe we're the only hosted MCP that does.
+Google Advanced Protection (GAP) **blocks sign-in to apps Google has not verified.** That breaks most "connect Claude to Google Calendar" tutorials. CalendarMCP is the only hosted calendar MCP that works with GAP: you share a calendar with our service account instead of signing in through Google.
 
 ## What GAP is
 
-Google's strongest account security tier. Designed for journalists, activists, executives, IT admins, anyone who can be targeted. It enforces hardware security keys for sign-in and blocks third-party app access to Gmail and Calendar.
+Google's strongest account security tier. Designed for journalists, activists, executives, IT admins, anyone who can be targeted. It requires a passkey or security key to sign in, and lets only Google's own apps and third-party apps Google has verified reach your data.
 
 ## Why OAuth breaks
 
-When you click "Sign in with Google" to authorize a non-Google app to access your calendar, Google checks your account. If GAP is on, Google denies the request and shows a generic error. There's no opt-in toggle for individual apps.
+When you authorize an unverified app through "Sign in with Google", Google checks your account. If GAP is on, it stops with `Error 400: policy_enforced`. There's no opt-in toggle for individual apps.
 
 ## The service-account flow
 
 A **service account** is a Google identity that belongs to a Google Cloud project, not a person. You can share a Google Calendar with a service account just like you'd share it with a coworker. GAP does not block that. Sharing is a normal calendar feature.
 
-CalendarMCP runs a service account on your behalf:
+You don't need a second Google account:
 
-1. Sign in to CalendarMCP with **any non-GAP Google account** (a backup personal account works, or a Google Workspace account where GAP isn't enforced on the user).
-2. From the dashboard, switch to **Service-account flow** and copy the service-account email (looks like `cmcp-<id>@calendarmcp.iam.gserviceaccount.com`).
-3. In your GAP-protected Google Calendar, go to **Settings → Share with specific people** and add that service-account email with the access level you want (See all event details = Read; Make changes to events = Write).
-4. Back in the CalendarMCP dashboard, click **Verify** on the calendar. Done.
+1. Open [calendarmcp.ai/setup/service-account](https://calendarmcp.ai/setup/service-account) and copy the service-account email it shows: `calendar-mcp@chromosome-474619.iam.gserviceaccount.com`.
+2. In Google Calendar, open your calendar's **Settings and sharing → Share with specific people or groups** and add that email. Choose "Make changes to events" for read and write, or "See all event details" for read-only.
+3. Back on the setup page, enter your calendar ID. For your main calendar, that's your Google email address.
+4. Prove the calendar is yours: paste the one-time code (`cmcp-XXXX-XXXX`) into the calendar's description, or make it the title of an event on that calendar. You can delete it once CalendarMCP finds it.
+5. Copy your API key. It's shown once, and it's also how you sign in to the dashboard, so keep it in a password manager.
+
+Already have a CalendarMCP account? Choose **Add calendars → Share a calendar** on the dashboard, and the calendar joins your existing key.
 
 Your API key now reads (and optionally writes) the GAP-protected calendar through the service account, no OAuth required.
 
@@ -37,7 +40,7 @@ Your API key now reads (and optionally writes) the GAP-protected calendar throug
 | `manage_attendees` | ❌ |
 | `find_free_time` | ✅ |
 
-If you need to dispatch invites, connect the same Google account a second time via OAuth on a non-GAP account, and use that connection for `create_event`/`manage_attendees`. Multi-account-one-key means both connections sit on the same API key, and the agent can pick the right one based on whether attendees are involved.
+If you need to send invites, connect a non-GAP Google account through Google sign-in and create those events there. Both connections sit on the same API key, so the agent can pick the right one based on whether attendees are involved.
 
 ## Why a service account is fine for GAP
 
@@ -45,4 +48,4 @@ GAP blocks third-party OAuth because OAuth can leak. A service account is differ
 
 ## Setup time
 
-About 2 minutes per calendar. Most of it is clicking through Google's share dialog.
+About 5 minutes. Most of it is clicking through Google's share dialog.

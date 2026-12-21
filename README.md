@@ -18,7 +18,7 @@ This repo is the public docs, manifest, and client examples for the service. **T
 - **HTTP transport.** Works with Claude.ai, Claude Code, Cursor, and any hosted MCP client. Self-hosted stdio MCPs only work with Claude Desktop.
 - **Batch operations.** `batch_update_events` updates up to 50 events in one concurrent call. Renaming a recurring meeting across a year is one prompt, not 50 clicks.
 - **Multi-account, one key.** Connect any number of Google accounts (mix OAuth and service-account-shared calendars) under a single API key. Reading fans out across all of them, results merged and sorted.
-- **Google Advanced Protection support.** The only hosted MCP that works for GAP users (via service-account sharing. OAuth is blocked for those accounts).
+- **Google Advanced Protection support.** The only hosted calendar MCP that works for GAP users. You share a calendar with our service account, so there is no Google sign-in for Advanced Protection to block.
 - **Per-calendar Read/Write matrix.** Tighten what each agent can touch from the dashboard without minting new keys.
 
 ## Quick start
@@ -138,7 +138,7 @@ See [docs/authentication.md](./docs/authentication.md).
 
 ## Google Advanced Protection
 
-If you have Google Advanced Protection enabled, OAuth into third-party calendar apps is blocked by Google policy. CalendarMCP supports a service-account sharing flow that works for GAP users. We're the only hosted MCP we know of that supports this.
+Google Advanced Protection blocks sign-in to apps Google has not verified, which stops most calendar integrations. CalendarMCP is the only hosted calendar MCP that works with it: you share a calendar with our service account instead of signing in through Google.
 
 See [docs/google-advanced-protection.md](./docs/google-advanced-protection.md).
 
